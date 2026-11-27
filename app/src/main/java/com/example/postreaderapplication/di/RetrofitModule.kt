@@ -36,7 +36,7 @@ object RetrofitModule {
     @Singleton
     fun provideRetrofit(okHttpClient: OkHttpClient): Retrofit = Retrofit.Builder()
         .client(okHttpClient)
-        .baseUrl(BuildConfig.URL)
+        .baseUrl(BuildConfig.URL) // https://jsonplaceholder.typicode.com/
         .addConverterFactory(GsonConverterFactory.create())
         .build()
 
