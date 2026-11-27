@@ -3,4 +3,8 @@
 
     <string name="posts">Posts</string>
     <string name="post_user">POST № %1$d · USER %2$d</string>
+    <string name="post">POST # %1$d</string>
+    <string name="posted_user">Posted By User # %1$d</string>
+    <string name="description">Description</string>
+    <string name="post_details">Post Details</string>
 </resources>

@@ -16,7 +16,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class PostListScreenViewModel @Inject constructor(
+class PostListViewModel @Inject constructor(
     private val useCase: GetPostListUseCase
 ) : ViewModel() {
     private val _state = MutableStateFlow(PostListUIState())

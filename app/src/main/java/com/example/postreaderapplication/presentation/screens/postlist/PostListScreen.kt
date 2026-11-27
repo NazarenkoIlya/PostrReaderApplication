@@ -41,7 +41,7 @@ fun PostListScreen(
     navigateTo: (String) -> Unit
 ) {
 
-    val viewModel: PostListScreenViewModel = hiltViewModel()
+    val viewModel: PostListViewModel = hiltViewModel()
     val state by viewModel.state.collectAsState()
 
     Scaffold(
@@ -117,7 +117,8 @@ fun PostListView(
                         )
                         { post ->
                             PostListItemCard(
-                                postInfo = post
+                                postInfo = post,
+                                navigateTo = navigateTo
                             )
                         }
                     }

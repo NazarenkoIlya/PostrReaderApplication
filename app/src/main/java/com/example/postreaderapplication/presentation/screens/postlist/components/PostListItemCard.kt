@@ -2,6 +2,7 @@ package com.example.postreaderapplication.presentation.screens.postlist.componen
 
 import android.content.res.Resources
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -21,14 +22,25 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.postreaderapplication.R
+import com.example.postreaderapplication.presentation.navigation.Screen
 import com.example.postreaderapplication.presentation.screens.postlist.state.PostInfo
 
 @Composable
-fun PostListItemCard(postInfo: PostInfo) {
+fun PostListItemCard(
+    postInfo: PostInfo,
+    navigateTo: (String) -> Unit = {}
+) {
     Card(
         modifier = Modifier
             .padding(horizontal = 2.dp, vertical = 5.dp)
-            .fillMaxWidth(),
+            .fillMaxWidth()
+            .clickable {
+                navigateTo(
+                    Screen.Post.createRoute(
+                        id = postInfo.id,
+                    )
+                )
+            },
 
         elevation = CardDefaults.cardElevation(
             defaultElevation = 2.dp,
@@ -72,7 +84,7 @@ fun PostListItemCard(postInfo: PostInfo) {
 
 @Composable
 @Preview(showBackground = true)
-fun FilmsListItemPreview() {
+fun PostListItemCardPreview() {
     PostListItemCard(
         PostInfo(
             0,
